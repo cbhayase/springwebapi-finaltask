@@ -2,12 +2,13 @@ package com.example.springwebapifinaltask.controller;
 
 import com.example.springwebapifinaltask.dto.Training;
 import com.example.springwebapifinaltask.service.TrainingService;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.util.UriComponentsBuilder;
 
+import java.net.URI;
 import java.util.List;
 
 @RestController
@@ -22,6 +23,19 @@ public class TrainingController {
     @GetMapping
     public ResponseEntity<List<Training>> findAllTrainings() {
         List<Training> trainings = trainingService.findAll();
-        return new ResponseEntity<>(trainings, HttpStatus.OK);
+        return ResponseEntity.ok(trainings);
+    }
+
+    @PostMapping
+    public ResponseEntity<Training> saveTraining(@RequestBody Training training, UriComponentsBuilder uriBuilder) {
+        Training createdTraining = trainingService.save(training);
+        URI location = uriBuilder.path("/api/trainings/{id}").buildAndExpand(createdTraining.getId()).toUri();
+        return ResponseEntity.created(location).body(createdTraining);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Training> findById(@PathVariable int id) {
+        Training training = trainingService.findById(id);
+        return ResponseEntity.ok(training);
     }
 }

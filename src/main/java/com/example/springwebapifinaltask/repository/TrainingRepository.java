@@ -17,4 +17,12 @@ public class TrainingRepository {
     public List<Training> findAll() {
         return trainingMapper.findAll();
     }
+
+    public int insertTraining(Training training) {
+        return trainingMapper.insert(training);
+    }
+
+    public Training findById(int id) {
+        return trainingMapper.findById(id);
+    }
 }
