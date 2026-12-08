@@ -38,4 +38,17 @@ public class TrainingController {
         Training training = trainingService.findById(id);
         return ResponseEntity.ok(training);
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable int id) {
+        trainingService.delete(id);
+
+        return ResponseEntity.noContent().build();
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Training> update(@PathVariable int id, @RequestBody Training training) {
+        trainingService.update(training, id);
+        return ResponseEntity.ok(training);
+    }
 }

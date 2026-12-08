@@ -1,6 +1,7 @@
 package com.example.springwebapifinaltask.repository;
 
 import com.example.springwebapifinaltask.dto.Training;
+import com.example.springwebapifinaltask.exception.TrainingNotFoundException;
 import com.example.springwebapifinaltask.mapper.TrainingMapper;
 import org.springframework.stereotype.Repository;
 
@@ -24,5 +25,16 @@ public class TrainingRepository {
 
     public Training findById(int id) {
         return trainingMapper.findById(id);
+    }
+
+    public boolean delete(int id) {
+        return trainingMapper.delete(id) == 1;
+    }
+
+    public Training update(Training training) {
+        if (trainingMapper.update(training) == 0) {
+            throw new TrainingNotFoundException(training.getId());
+        }
+        return training;
     }
 }
